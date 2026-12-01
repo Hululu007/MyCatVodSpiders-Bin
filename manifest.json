@@ -55,9 +55,9 @@
       "sha256": "5980d8bf295c8da79f36c4b19f89e559fc1cbb20237a3dd9d9e65c1f6e5b3a2a",
       "abi": "arm64-v8a",
       "kind": "luserver-so",
-      "origin": "third-party",
+      "origin": "self",
       "fallback": "http://android.lushunming.qzz.io/json/server-android-arm64.so",
-      "note": "第三方二进制，公开仓库为主源、qzz.io 为备用源"
+      "note": "来自 D:/code/video_proxy_server_lib 私有 fork（chunkSize / luserver-v2），qzz.io 仅作老版本备用"
     },
     {
       "path": "armeabi-v7a/libluserver.so",
@@ -65,9 +65,9 @@
       "sha256": "392bbb29687fd64124913d0806584c59e0804ac65a42fcad855a95bad45d77a5",
       "abi": "armeabi-v7a",
       "kind": "luserver-so",
-      "origin": "third-party",
+      "origin": "self",
       "fallback": "http://android.lushunming.qzz.io/json/server-android-arm.so",
-      "note": "第三方二进制，公开仓库为主源、qzz.io 为备用源"
+      "note": "来自 D:/code/video_proxy_server_lib 私有 fork（chunkSize / luserver-v2），qzz.io 仅作老版本备用"
     }
   ]
 }
