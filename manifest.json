@@ -15,8 +15,8 @@
   "files": [
     {
       "path": "arm64-v8a/libgoproxy.so",
-      "size": 6791136,
-      "sha256": "0dfe83e07c69ae9b0a4a729d4adf2fd13f268d6e953bac765d6e1c7957f24e24",
+      "size": 7577680,
+      "sha256": "a4dc3ed353ba0fd734cf6125dce08098cea3c36789c5f27f93e814c85bc054f1",
       "abi": "arm64-v8a",
       "kind": "goproxy-so",
       "origin": "self",
@@ -24,8 +24,8 @@
     },
     {
       "path": "armeabi-v7a/libgoproxy.so",
-      "size": 6740168,
-      "sha256": "5ef424184b4f2dcd349dd6e960526212a53c62103c88f4d816c37175273f71a6",
+      "size": 7673740,
+      "sha256": "c95ece91eb3582e498eb35291ccc53020c73a4e55cd2fa8fb8ca3ed28051c503",
       "abi": "armeabi-v7a",
       "kind": "goproxy-so",
       "origin": "self",
@@ -33,8 +33,8 @@
     },
     {
       "path": "goProxy-arm64",
-      "size": 6566184,
-      "sha256": "378abe0684311ecc304ba649372c408010731e37dff178dc85ae65daa219b6a5",
+      "size": 7591392,
+      "sha256": "f65006f84e2a0a4fabff983425bf8f1df8abafbb259cb0be3e3210d696458f58",
       "abi": "arm64-v8a",
       "kind": "goproxy-bin",
       "origin": "self",
@@ -42,8 +42,8 @@
     },
     {
       "path": "goProxy-arm",
-      "size": 6575504,
-      "sha256": "0780013f36c0639d859f555f5c248e26f37bbb52bd582ae891281f2a2a0536c5",
+      "size": 7687864,
+      "sha256": "b8290d54c8c5ebb8bb598ddd4dbe58af8b3adedb3bb868c5125462a3c8ac3b5d",
       "abi": "armeabi-v7a",
       "kind": "goproxy-bin",
       "origin": "self",
