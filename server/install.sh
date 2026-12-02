@@ -89,7 +89,17 @@ else
   PROXY_PORT="$PORT" nohup "$BIN" >"/tmp/$SERVICE.log" 2>&1 &
 fi
 
-# ---- 4. 验证并告诉用户手机填什么 ----
+# ---- 4. 防火墙：ufw 开着就自动放行本机所在网段（默认 deny incoming 会挡住局域网）----
+if command -v ufw >/dev/null 2>&1 && ufw status 2>/dev/null | grep -qi 'active\|激活'; then
+  LOCAL_IP="$(hostname -I 2>/dev/null | awk '{print $1}')"
+  if [ -n "$LOCAL_IP" ]; then
+    LOCAL_CIDR="${LOCAL_IP%.*}.0/24"
+    log "检测到 ufw 已开启，自动放行 $LOCAL_CIDR 访问 $PORT 端口"
+    ufw allow from "$LOCAL_CIDR" to any port "$PORT" proto tcp >/dev/null 2>&1 || true
+  fi
+fi
+
+# ---- 5. 验证并告诉用户手机填什么 ----
 sleep 2
 V="$(curl -fsS --max-time 5 "http://127.0.0.1:$PORT/version" 2>/dev/null || true)"
 if [ "$V" != "luserver-v2" ]; then
