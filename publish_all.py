@@ -164,7 +164,7 @@ def build_manifest():
         "//": "统一运行时二进制清单。所有二进制来自同一 GitHub 仓库，App 端按 sha256 校验后落到 /storage/emulated/0/BinLib/。",
         "version": 2,
         "sources": [
-            "https://ghproxy.net/https://raw.githubusercontent.com/Hululu007/MyCatVodSpiders-Bin/main/",
+            "https://gh-proxy.com/https://raw.githubusercontent.com/Hululu007/MyCatVodSpiders-Bin/main/",
             "https://api.github.com/repos/Hululu007/MyCatVodSpiders-Bin/contents/?ref=main (需 Accept: application/vnd.github.raw)",
             "https://raw.githubusercontent.com/Hululu007/MyCatVodSpiders-Bin/main/"
         ],
