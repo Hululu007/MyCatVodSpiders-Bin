@@ -81,22 +81,22 @@
     },
     {
       "path": "mg-arm",
-      "size": 14003696,
-      "sha256": "b651b78960da637bf9efbca27ff0f5b634cd0daa8c61a9ffeac9d14c51171cba",
+      "size": 14004176,
+      "sha256": "c07d46c5030c6a75863da56c2a85f6672dc5e3fbdbf0b37dead46f279e4d3c34",
       "abi": "armeabi-v7a",
       "kind": "mediagate"
     },
     {
       "path": "mg-arm64",
-      "size": 13873976,
-      "sha256": "97128cdf91027d9f71be0cd38871b1646ab6ce1037c5a88306bdbd9d591b4e59",
+      "size": 13874392,
+      "sha256": "29c2de7deabe238b03689c6f2e9ce8ded494a418198026de372b3b39cfba7e38",
       "abi": "arm64-v8a",
       "kind": "mediagate"
     },
     {
       "path": "mg-x64",
-      "size": 14812440,
-      "sha256": "afbd394e967641d297e77bf12be383783671c4ec39d88a33bfd85f808c8c491e",
+      "size": 14812888,
+      "sha256": "1773c011449cde460aadccb854d5d195004811184f495b9b3d530a10aaefac9e",
       "abi": "x86_64",
       "kind": "mediagate"
     },
