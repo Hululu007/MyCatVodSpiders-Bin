@@ -1,53 +1,18 @@
 {
-  "//": "运行时二进制清单。App 启动时按设备 ABI 选取所需文件，先本地校验 size + sha256，不一致则从 sources 依次尝试下载。",
-  "version": 1,
-  "//sources": "多级下载源，按顺序尝试，前一个失败自动换下一个。★★★实测（国内直连，2026-10-12，下载 6.57MB 文件）：gcore.jsdelivr.net 最快（12s/550KB/s）但会间歇性被 TLS 阻断；ghproxy.net 最稳（40~80KB/s）；api.github.com 最可靠（35KB/s，需 Accept: application/vnd.github.raw 才能拉 >1MB 大文件）；fastly.jsdelivr.net 备用；cdn.jsdelivr.net 与 raw.githubusercontent.com 国内 TLS 被重置。排序原则：快的优先，但国内不通的必须放最后（每撞一个连不上的源白等 15s connectTimeout）。",
+  "//": "统一运行时二进制清单。所有二进制来自同一 GitHub 仓库，App 端按 sha256 校验后落到 /storage/emulated/0/BinLib/。",
+  "version": 2,
   "sources": [
-    "https://gcore.jsdelivr.net/gh/Hululu007/MyCatVodSpiders-Bin@main/",
     "https://ghproxy.net/https://raw.githubusercontent.com/Hululu007/MyCatVodSpiders-Bin/main/",
     "https://api.github.com/repos/Hululu007/MyCatVodSpiders-Bin/contents/?ref=main (需 Accept: application/vnd.github.raw)",
-    "https://fastly.jsdelivr.net/gh/Hululu007/MyCatVodSpiders-Bin@main/",
-    "https://cdn.jsdelivr.net/gh/Hululu007/MyCatVodSpiders-Bin@main/",
     "https://raw.githubusercontent.com/Hululu007/MyCatVodSpiders-Bin/main/"
   ],
-  "//luserver_fallback": "libluserver.so 的第三方备用源（工程原有下载地址），公开仓库失败时使用。",
-  "luserver_fallback": "http://android.lushunming.qzz.io/json/",
   "files": [
     {
       "path": "arm64-v8a/libgoproxy.so",
       "size": 7577680,
       "sha256": "a4dc3ed353ba0fd734cf6125dce08098cea3c36789c5f27f93e814c85bc054f1",
       "abi": "arm64-v8a",
-      "kind": "goproxy-so",
-      "origin": "self",
-      "note": "来自 D:/code/GoProxyAndroid（build_so.sh 产出）"
-    },
-    {
-      "path": "armeabi-v7a/libgoproxy.so",
-      "size": 7673740,
-      "sha256": "c95ece91eb3582e498eb35291ccc53020c73a4e55cd2fa8fb8ca3ed28051c503",
-      "abi": "armeabi-v7a",
-      "kind": "goproxy-so",
-      "origin": "self",
-      "note": "来自 D:/code/GoProxyAndroid（build_so.sh 产出）"
-    },
-    {
-      "path": "goProxy-arm64",
-      "size": 7591392,
-      "sha256": "f65006f84e2a0a4fabff983425bf8f1df8abafbb259cb0be3e3210d696458f58",
-      "abi": "arm64-v8a",
-      "kind": "goproxy-bin",
-      "origin": "self",
-      "note": "来自 D:/code/GoProxyAndroid（APP_NAME=goProxy），JNI 不可用时的可执行兜底"
-    },
-    {
-      "path": "goProxy-arm",
-      "size": 7687864,
-      "sha256": "b8290d54c8c5ebb8bb598ddd4dbe58af8b3adedb3bb868c5125462a3c8ac3b5d",
-      "abi": "armeabi-v7a",
-      "kind": "goproxy-bin",
-      "origin": "self",
-      "note": "来自 D:/code/GoProxyAndroid（APP_NAME=goProxy），JNI 不可用时的可执行兜底"
+      "kind": "goproxy-so"
     },
     {
       "path": "arm64-v8a/libluserver.so",
@@ -55,9 +20,14 @@
       "sha256": "809dc7504e78cdd8c842d43fda019397e07df9cd0ec378554b47289224502f06",
       "abi": "arm64-v8a",
       "kind": "luserver-so",
-      "origin": "self",
-      "fallback": "http://android.lushunming.qzz.io/json/server-android-arm64.so",
-      "note": "来自 D:/code/video_proxy_server_lib 私有 fork（chunkSize / luserver-v2），qzz.io 仅作老版本备用"
+      "fallback": "http://android.lushunming.qzz.io/json/server-android-arm64.so"
+    },
+    {
+      "path": "armeabi-v7a/libgoproxy.so",
+      "size": 7673740,
+      "sha256": "c95ece91eb3582e498eb35291ccc53020c73a4e55cd2fa8fb8ca3ed28051c503",
+      "abi": "armeabi-v7a",
+      "kind": "goproxy-so"
     },
     {
       "path": "armeabi-v7a/libluserver.so",
@@ -65,9 +35,98 @@
       "sha256": "5d0d354a27db1c6f33daef7dc0c4314a6726ff8db36005b86af4aeddb618be21",
       "abi": "armeabi-v7a",
       "kind": "luserver-so",
-      "origin": "self",
-      "fallback": "http://android.lushunming.qzz.io/json/server-android-arm.so",
-      "note": "来自 D:/code/video_proxy_server_lib 私有 fork（chunkSize / luserver-v2），qzz.io 仅作老版本备用"
+      "fallback": "http://android.lushunming.qzz.io/json/server-android-arm.so"
+    },
+    {
+      "path": "goProxy-arm",
+      "size": 7687864,
+      "sha256": "b8290d54c8c5ebb8bb598ddd4dbe58af8b3adedb3bb868c5125462a3c8ac3b5d",
+      "abi": "armeabi-v7a",
+      "kind": "goproxy-bin"
+    },
+    {
+      "path": "goProxy-arm64",
+      "size": 7591392,
+      "sha256": "f65006f84e2a0a4fabff983425bf8f1df8abafbb259cb0be3e3210d696458f58",
+      "abi": "arm64-v8a",
+      "kind": "goproxy-bin"
+    },
+    {
+      "path": "hongguo-android-arm64",
+      "size": 7628504,
+      "sha256": "8449aa4a3fbc9f5f4dd0c44e65961d019226f94897b433c8f7934c0654077aea",
+      "abi": "arm64-v8a",
+      "kind": "hongguo"
+    },
+    {
+      "path": "hongguo-android-armv7",
+      "size": 7739288,
+      "sha256": "88b065e69c8f67839b54d7785a73b18a56b01101fd111ea2ef9a7d940a2f5890",
+      "abi": "armeabi-v7a",
+      "kind": "hongguo"
+    },
+    {
+      "path": "libonnxruntime.so.arm64-v8a",
+      "size": 17571160,
+      "sha256": "52329b7c8e5fcd5c1aa88b01093215faaef362e3f3d0e374cb8b10d1e4704677",
+      "abi": "arm64-v8a",
+      "kind": "onnxruntime"
+    },
+    {
+      "path": "libonnxruntime.so.armeabi-v7a",
+      "size": 12294888,
+      "sha256": "634fc9868e3ac188f78feb75c9fd8bfe6cb5f52bda84df0863fbaebe083e6350",
+      "abi": "armeabi-v7a",
+      "kind": "onnxruntime"
+    },
+    {
+      "path": "mg-arm",
+      "size": 13981408,
+      "sha256": "da11f6994ccebd6234a95fc0356df01627442a4766b7a4d4bd285f49a0b07ac6",
+      "abi": "armeabi-v7a",
+      "kind": "mediagate"
+    },
+    {
+      "path": "mg-arm64",
+      "size": 13853144,
+      "sha256": "666b9471feb2f08947b3483dde94f19413d4e4e60fc0a4072c8d25ff6d70af23",
+      "abi": "arm64-v8a",
+      "kind": "mediagate"
+    },
+    {
+      "path": "mg-x64",
+      "size": 14790136,
+      "sha256": "3084b2649b8b866addecd9cfbac618511f6405cf583275ff253f49938616cf56",
+      "abi": "x86_64",
+      "kind": "mediagate"
+    },
+    {
+      "path": "ocrdddd-android-arm64",
+      "size": 14999280,
+      "sha256": "1ff07587e7147acaef86d0f48fbb37632580efd1376a98ad52151f61b0f2294f",
+      "abi": "arm64-v8a",
+      "kind": "ocrdddd"
+    },
+    {
+      "path": "ocrdddd-android-armv7",
+      "size": 14528952,
+      "sha256": "f85f116b3a4007d93eb5821fdca11b5e1ce740d31f821d124a40c5f0f338124b",
+      "abi": "armeabi-v7a",
+      "kind": "ocrdddd"
+    },
+    {
+      "path": "server/video-proxy-server-linux-amd64",
+      "size": 7381152,
+      "sha256": "3f347981006f3a397bfecddb144c5ee15ab8244c53ab4b966a780c5cfc9d134c",
+      "abi": "linux-amd64",
+      "kind": "server"
+    },
+    {
+      "path": "server/video-proxy-server-linux-arm64",
+      "size": 6881440,
+      "sha256": "155081d8026d863f9b93f77abc2103089b9a57e9b1807006ef534b1f3b402ef6",
+      "abi": "linux-arm64",
+      "kind": "server"
     }
   ]
 }
