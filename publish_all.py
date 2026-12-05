@@ -142,7 +142,15 @@ def collect(verbose=True):
 
 
 def build_manifest():
-    """按当前仓库里的文件生成 manifest.json。"""
+    """按当前仓库里的文件生成 manifest.json。
+
+    ★ tag 的作用：jsDelivr 对分支引用（@main）是永久缓存，push 完拿到的是旧文件；
+      但对 tag / commit 引用是实时回源且缓存正确。所以每次发布打一个 tag，
+      App 用 manifest 里的 tag 去拼 jsDelivr 地址，既快又不会装到旧版本。
+    """
+    stamp = datetime.now().strftime("%Y%m%d%H%M%S")
+    tag = "v" + stamp
+
     files = []
     for rel in sorted(SOURCES.keys()):
         path = target_path(rel)
@@ -163,10 +171,11 @@ def build_manifest():
     manifest = {
         "//": "统一运行时二进制清单。所有二进制来自同一 GitHub 仓库，App 端按 sha256 校验后落到 /storage/emulated/0/BinLib/。",
         "version": 2,
+        "tag": tag,
         "sources": [
+            "https://gcore.jsdelivr.net/gh/Hululu007/MyCatVodSpiders-Bin@%s/" % tag,
             "https://gh-proxy.com/https://raw.githubusercontent.com/Hululu007/MyCatVodSpiders-Bin/main/",
             "https://api.github.com/repos/Hululu007/MyCatVodSpiders-Bin/contents/?ref=main (需 Accept: application/vnd.github.raw)",
-            "https://raw.githubusercontent.com/Hululu007/MyCatVodSpiders-Bin/main/"
         ],
         "files": files,
     }
@@ -174,11 +183,11 @@ def build_manifest():
         json.dump(manifest, f, ensure_ascii=False, indent=2)
         f.write("\n")
 
-    stamp = datetime.now().strftime("%Y%m%d%H%M%S")
     with open(VERSION, "w", encoding="utf-8") as f:
         f.write(stamp + "\n")
-    print("\n[完成] manifest.json / version.txt 已生成，版本 %s，共 %d 个文件" % (stamp, len(files)))
-    return stamp
+    print("\n[完成] manifest.json / version.txt 已生成，版本 %s，tag %s，共 %d 个文件"
+          % (stamp, tag, len(files)))
+    return stamp, tag
 
 
 def check_manifest():
@@ -205,7 +214,7 @@ def check_manifest():
     return ok
 
 
-def push(msg):
+def push(msg, tag=None):
     def run(args):
         print("  $ " + " ".join(args))
         subprocess.check_call(args, cwd=ROOT)
@@ -217,6 +226,10 @@ def push(msg):
     run(git + ["add", "-A"])
     run(git + ["commit", "-m", msg])
     run(git + ["push"])
+    if tag:
+        # 打 tag 并推送：jsDelivr 用 tag 引用才能实时回源（@main 是永久缓存）
+        run(git + ["tag", "-f", tag])
+        run(git + ["push", "-f", "origin", tag])
 
 
 def main():
@@ -231,11 +244,11 @@ def main():
     print("=== 收集二进制 ===")
     changed, missing = collect()
     print("\n=== 生成清单 ===")
-    stamp = build_manifest()
+    stamp, tag = build_manifest()
 
     if not args.no_push:
         print("\n=== 推送到 GitHub ===")
-        push("publish binaries %s" % stamp)
+        push("publish binaries %s" % stamp, tag)
     else:
         print("\n[--no-push] 已跳过 push")
 
