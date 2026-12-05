@@ -1,11 +1,11 @@
 {
-  "//": "统一运行时二进制清单。所有二进制来自同一 GitHub 仓库，App 端按 sha256 校验后落到 /storage/emulated/0/BinLib/。",
+  "//": "统一运行时二进制清单。二进制拆到多个小仓库走 jsDelivr CDN，按 repo 字段拼地址。",
   "version": 2,
-  "tag": "v20261205193932",
+  "tag": "v20261205195749",
   "sources": [
-    "https://gcore.jsdelivr.net/gh/Hululu007/MyCatVodSpiders-Bin@v20261205193932/",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/Hululu007/MyCatVodSpiders-Bin/main/",
-    "https://api.github.com/repos/Hululu007/MyCatVodSpiders-Bin/contents/?ref=main (需 Accept: application/vnd.github.raw)"
+    "https://gcore.jsdelivr.net/gh/Hululu007/{repo}@{tag}/{path}",
+    "https://fastly.jsdelivr.net/gh/Hululu007/{repo}@{tag}/{path}",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/Hululu007/MyCatVodSpiders-Bin/main/assets/{path}"
   ],
   "files": [
     {
@@ -13,7 +13,8 @@
       "size": 7577680,
       "sha256": "a4dc3ed353ba0fd734cf6125dce08098cea3c36789c5f27f93e814c85bc054f1",
       "abi": "arm64-v8a",
-      "kind": "goproxy-so"
+      "kind": "goproxy-so",
+      "repo": "mcv-bin-danmu"
     },
     {
       "path": "arm64-v8a/libluserver.so",
@@ -21,14 +22,16 @@
       "sha256": "809dc7504e78cdd8c842d43fda019397e07df9cd0ec378554b47289224502f06",
       "abi": "arm64-v8a",
       "kind": "luserver-so",
-      "fallback": "http://android.lushunming.qzz.io/json/server-android-arm64.so"
+      "fallback": "http://android.lushunming.qzz.io/json/server-android-arm64.so",
+      "repo": "mcv-bin-player"
     },
     {
       "path": "armeabi-v7a/libgoproxy.so",
       "size": 7673740,
       "sha256": "c95ece91eb3582e498eb35291ccc53020c73a4e55cd2fa8fb8ca3ed28051c503",
       "abi": "armeabi-v7a",
-      "kind": "goproxy-so"
+      "kind": "goproxy-so",
+      "repo": "mcv-bin-danmu"
     },
     {
       "path": "armeabi-v7a/libluserver.so",
@@ -36,98 +39,112 @@
       "sha256": "5d0d354a27db1c6f33daef7dc0c4314a6726ff8db36005b86af4aeddb618be21",
       "abi": "armeabi-v7a",
       "kind": "luserver-so",
-      "fallback": "http://android.lushunming.qzz.io/json/server-android-arm.so"
+      "fallback": "http://android.lushunming.qzz.io/json/server-android-arm.so",
+      "repo": "mcv-bin-player"
     },
     {
       "path": "goProxy-arm",
       "size": 7687864,
       "sha256": "b8290d54c8c5ebb8bb598ddd4dbe58af8b3adedb3bb868c5125462a3c8ac3b5d",
       "abi": "armeabi-v7a",
-      "kind": "goproxy-bin"
+      "kind": "goproxy-bin",
+      "repo": "mcv-bin-danmu"
     },
     {
       "path": "goProxy-arm64",
       "size": 7591392,
       "sha256": "f65006f84e2a0a4fabff983425bf8f1df8abafbb259cb0be3e3210d696458f58",
       "abi": "arm64-v8a",
-      "kind": "goproxy-bin"
+      "kind": "goproxy-bin",
+      "repo": "mcv-bin-danmu"
     },
     {
       "path": "hongguo-android-arm64",
       "size": 7771384,
       "sha256": "68accb9f613666d2fb98f9c3c954af5a276e5f687709c3dedf3f63e3d24afbcc",
       "abi": "arm64-v8a",
-      "kind": "hongguo"
+      "kind": "hongguo",
+      "repo": "mcv-bin-misc"
     },
     {
       "path": "hongguo-android-armv7",
       "size": 7830432,
       "sha256": "2ca4ede8d02c6efb9128c182ca7dabed7356f61831038d4e83f5f2801191b875",
       "abi": "armeabi-v7a",
-      "kind": "hongguo"
+      "kind": "hongguo",
+      "repo": "mcv-bin-misc"
     },
     {
       "path": "libonnxruntime.so.arm64-v8a",
       "size": 17571160,
       "sha256": "52329b7c8e5fcd5c1aa88b01093215faaef362e3f3d0e374cb8b10d1e4704677",
       "abi": "arm64-v8a",
-      "kind": "onnxruntime"
+      "kind": "onnxruntime",
+      "repo": "mcv-bin-onnx"
     },
     {
       "path": "libonnxruntime.so.armeabi-v7a",
       "size": 12294888,
       "sha256": "634fc9868e3ac188f78feb75c9fd8bfe6cb5f52bda84df0863fbaebe083e6350",
       "abi": "armeabi-v7a",
-      "kind": "onnxruntime"
+      "kind": "onnxruntime",
+      "repo": "mcv-bin-onnx"
     },
     {
       "path": "mg-arm",
       "size": 14004176,
       "sha256": "c07d46c5030c6a75863da56c2a85f6672dc5e3fbdbf0b37dead46f279e4d3c34",
       "abi": "armeabi-v7a",
-      "kind": "mediagate"
+      "kind": "mediagate",
+      "repo": "mcv-bin-gateway"
     },
     {
       "path": "mg-arm64",
       "size": 13874392,
       "sha256": "29c2de7deabe238b03689c6f2e9ce8ded494a418198026de372b3b39cfba7e38",
       "abi": "arm64-v8a",
-      "kind": "mediagate"
+      "kind": "mediagate",
+      "repo": "mcv-bin-gateway"
     },
     {
       "path": "mg-x64",
       "size": 14812888,
       "sha256": "1773c011449cde460aadccb854d5d195004811184f495b9b3d530a10aaefac9e",
       "abi": "x86_64",
-      "kind": "mediagate"
+      "kind": "mediagate",
+      "repo": "mcv-bin-gateway"
     },
     {
       "path": "ocrdddd-android-arm64",
       "size": 14999280,
       "sha256": "1ff07587e7147acaef86d0f48fbb37632580efd1376a98ad52151f61b0f2294f",
       "abi": "arm64-v8a",
-      "kind": "ocrdddd"
+      "kind": "ocrdddd",
+      "repo": "mcv-bin-ocr"
     },
     {
       "path": "ocrdddd-android-armv7",
       "size": 14528952,
       "sha256": "f85f116b3a4007d93eb5821fdca11b5e1ce740d31f821d124a40c5f0f338124b",
       "abi": "armeabi-v7a",
-      "kind": "ocrdddd"
+      "kind": "ocrdddd",
+      "repo": "mcv-bin-ocr"
     },
     {
       "path": "server/video-proxy-server-linux-amd64",
       "size": 7381152,
       "sha256": "3f347981006f3a397bfecddb144c5ee15ab8244c53ab4b966a780c5cfc9d134c",
       "abi": "linux-amd64",
-      "kind": "server"
+      "kind": "server",
+      "repo": "mcv-bin-misc"
     },
     {
       "path": "server/video-proxy-server-linux-arm64",
       "size": 6881440,
       "sha256": "155081d8026d863f9b93f77abc2103089b9a57e9b1807006ef534b1f3b402ef6",
       "abi": "linux-arm64",
-      "kind": "server"
+      "kind": "server",
+      "repo": "mcv-bin-misc"
     }
   ]
 }
