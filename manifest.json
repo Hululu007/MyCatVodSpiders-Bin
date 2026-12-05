@@ -51,8 +51,8 @@
     },
     {
       "path": "arm64-v8a/libluserver.so",
-      "size": 10717472,
-      "sha256": "fe2a98830a9ceb5d96f27627df1ac05e907363fa8343850a996c661443eb805a",
+      "size": 10722816,
+      "sha256": "809dc7504e78cdd8c842d43fda019397e07df9cd0ec378554b47289224502f06",
       "abi": "arm64-v8a",
       "kind": "luserver-so",
       "origin": "self",
@@ -61,8 +61,8 @@
     },
     {
       "path": "armeabi-v7a/libluserver.so",
-      "size": 10732100,
-      "sha256": "94add776738574b5e2dee90522296fea9e7404f902507ba255cf3296b85bb9ef",
+      "size": 10737756,
+      "sha256": "5d0d354a27db1c6f33daef7dc0c4314a6726ff8db36005b86af4aeddb618be21",
       "abi": "armeabi-v7a",
       "kind": "luserver-so",
       "origin": "self",
