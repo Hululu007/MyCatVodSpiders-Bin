@@ -1,7 +1,7 @@
 {
   "//": "统一运行时二进制清单。二进制拆到多个小仓库走 jsDelivr CDN，按 repo 字段拼地址。",
   "version": 2,
-  "tag": "v20261205195749",
+  "tag": "v20261205193932",
   "sources": [
     "https://gcore.jsdelivr.net/gh/Hululu007/{repo}@{tag}/{path}",
     "https://fastly.jsdelivr.net/gh/Hululu007/{repo}@{tag}/{path}",
@@ -92,24 +92,24 @@
     },
     {
       "path": "mg-arm",
-      "size": 14004176,
-      "sha256": "c07d46c5030c6a75863da56c2a85f6672dc5e3fbdbf0b37dead46f279e4d3c34",
+      "size": 14011360,
+      "sha256": "a49e90c1a8a4aafd29deacee9603f20fb13216fb5b53b6fcb024084a94ebc3f6",
       "abi": "armeabi-v7a",
       "kind": "mediagate",
       "repo": "mcv-bin-gateway"
     },
     {
       "path": "mg-arm64",
-      "size": 13874392,
-      "sha256": "29c2de7deabe238b03689c6f2e9ce8ded494a418198026de372b3b39cfba7e38",
+      "size": 13883192,
+      "sha256": "87fbc162c890fc54c20aa7a833edc7eb2a003c37f800995a64d116a3b4ff443c",
       "abi": "arm64-v8a",
       "kind": "mediagate",
       "repo": "mcv-bin-gateway"
     },
     {
       "path": "mg-x64",
-      "size": 14812888,
-      "sha256": "1773c011449cde460aadccb854d5d195004811184f495b9b3d530a10aaefac9e",
+      "size": 14822648,
+      "sha256": "5aa1d93e05d36fd32dfb8a44095bdc651cf14d61667981a36fc630167a17cb07",
       "abi": "x86_64",
       "kind": "mediagate",
       "repo": "mcv-bin-gateway"
