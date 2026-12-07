@@ -1,7 +1,7 @@
 {
   "//": "统一运行时二进制清单。二进制拆到多个小仓库走 jsDelivr CDN，按 repo 字段拼地址。",
   "version": 2,
-  "tag": "v20261207191800",
+  "tag": "v20261207192930",
   "sources": [
     "https://gcore.jsdelivr.net/gh/Hululu007/{repo}@{tag}/{path}",
     "https://fastly.jsdelivr.net/gh/Hululu007/{repo}@{tag}/{path}",
@@ -60,16 +60,16 @@
     },
     {
       "path": "hongguo-android-arm64",
-      "size": 7771384,
-      "sha256": "68accb9f613666d2fb98f9c3c954af5a276e5f687709c3dedf3f63e3d24afbcc",
+      "size": 8551064,
+      "sha256": "b2ca6d8911e1aaa22238156d06bccc8957bc6c60015e9d1b1be10105ffb46bf0",
       "abi": "arm64-v8a",
       "kind": "hongguo",
       "repo": "mcv-bin-misc"
     },
     {
       "path": "hongguo-android-armv7",
-      "size": 7830432,
-      "sha256": "2ca4ede8d02c6efb9128c182ca7dabed7356f61831038d4e83f5f2801191b875",
+      "size": 8626984,
+      "sha256": "1b19b47c8bb23257c012d82e075a3fa3e3bfa92f5bca2d4c11d73f6d35a5f3da",
       "abi": "armeabi-v7a",
       "kind": "hongguo",
       "repo": "mcv-bin-misc"
@@ -92,24 +92,24 @@
     },
     {
       "path": "mg-arm",
-      "size": 14013696,
-      "sha256": "968442c094fb363a74dede35d8af927f1ab8093c6d667bbc1da606ae7c9a117a",
+      "size": 14111752,
+      "sha256": "907f97deb98e83fbcfcd6e85b03c6be090bdba1b291c8a68eba2295ac56de567",
       "abi": "armeabi-v7a",
       "kind": "mediagate",
       "repo": "mcv-bin-gateway"
     },
     {
       "path": "mg-arm64",
-      "size": 13885336,
-      "sha256": "f1cfe7013ff197802de8b2092067d6bde3a88360028f0cb8c2b49fa82c615580",
+      "size": 13985048,
+      "sha256": "45b998860f359d05ac7f7fee3361f165a7f7bfae30a8d12b28b9937d2e0c6e4e",
       "abi": "arm64-v8a",
       "kind": "mediagate",
       "repo": "mcv-bin-gateway"
     },
     {
       "path": "mg-x64",
-      "size": 14825208,
-      "sha256": "46105a720d57fef3277b52b43fae1eb1797c0d00171603225e65b380da6d246c",
+      "size": 14931352,
+      "sha256": "26d961f58c017aa4bedf54657f764f2ad8c57e2808469dc40e35e4c9c8779fa3",
       "abi": "x86_64",
       "kind": "mediagate",
       "repo": "mcv-bin-gateway"
