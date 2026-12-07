@@ -1,7 +1,7 @@
 {
   "//": "统一运行时二进制清单。二进制拆到多个小仓库走 jsDelivr CDN，按 repo 字段拼地址。",
   "version": 2,
-  "tag": "v20261207194400",
+  "tag": "v20261207194730",
   "sources": [
     "https://gcore.jsdelivr.net/gh/Hululu007/{repo}@{tag}/{path}",
     "https://fastly.jsdelivr.net/gh/Hululu007/{repo}@{tag}/{path}",
@@ -60,16 +60,16 @@
     },
     {
       "path": "hongguo-android-arm64",
-      "size": 8554872,
-      "sha256": "b482549ad0a83ab36abd38a0b52e3d33ab11e26208b9b1576a40deaef8e16dd1",
+      "size": 8557464,
+      "sha256": "3c3e66412c29e3481985797a21763dc3e5de83a83acaff04c553e63e06d035c2",
       "abi": "arm64-v8a",
       "kind": "hongguo",
       "repo": "mcv-bin-misc"
     },
     {
       "path": "hongguo-android-armv7",
-      "size": 8631224,
-      "sha256": "a0c5a3ebc34d64ccf2b14cbaca28b0af012cf74f278822b8857e01534a99d466",
+      "size": 8634376,
+      "sha256": "885ce151289295020877c98e42802bd56a8afc4429dfc661aa516e0bb0b1f031",
       "abi": "armeabi-v7a",
       "kind": "hongguo",
       "repo": "mcv-bin-misc"
