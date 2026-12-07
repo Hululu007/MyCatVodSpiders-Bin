@@ -60,16 +60,16 @@
     },
     {
       "path": "hongguo-android-arm64",
-      "size": 8557464,
-      "sha256": "3c3e66412c29e3481985797a21763dc3e5de83a83acaff04c553e63e06d035c2",
+      "size": 8558104,
+      "sha256": "011584bbc326debfaf9d0d00723d18fe7072ccdb903c127a90e09953add5731a",
       "abi": "arm64-v8a",
       "kind": "hongguo",
       "repo": "mcv-bin-misc"
     },
     {
       "path": "hongguo-android-armv7",
-      "size": 8634376,
-      "sha256": "885ce151289295020877c98e42802bd56a8afc4429dfc661aa516e0bb0b1f031",
+      "size": 8634984,
+      "sha256": "ae19c5735c7b98a68b03edb84321a19c9ae91cb25d15121944d1dbd50fcd11d6",
       "abi": "armeabi-v7a",
       "kind": "hongguo",
       "repo": "mcv-bin-misc"
